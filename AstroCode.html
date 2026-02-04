@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie-edge">
+    <link rel="stylesheet" href="estilos.css">
+    <title>AstroCode - Descubre tu Destino</title>
+    <script>
+        function inicio(){
+            setInterval(
+                function () {
+                    document.location.reload()
+            }, 500);
+
+        }
+    </script>
+</head>
+<body>
+     <div class="stars" id="stars"></div>
+    
+    <div class="container">
+        <header>
+            <h1>✨ Tu Carta Natal ✨</h1>
+            <p class="subtitle">Descubre los secretos del universo escritos en las estrellas</p>
+        </header>
+
+        <div class="tab-container">
+            <div class="tab active" onclick="cambiarSeccion('natal')">📊 Carta Natal</div>
+            <div class="tab" onclick="cambiarSeccion('compatibility')">💕 Compatibilidad</div>
+            <div class="tab" onclick="cambiarSeccion('elements')">🔥 Los 4 Elementos</div>
+            <div class="tab" onclick="cambiarSeccion('modalities')">🔄 Modalidades</div>
+            <div class="tab" onclick="cambiarSeccion('planets')">🪐 Planetas</div>
+        </div>
+
+        <div id="natal-section" class="section active">
+            <div class="card">
+                <h2>🌟 Calcula tu Carta Natal</h2>
+                <form id="natal-form">
+                    <div class="form-group">
+                        <label>Nombre:</label>
+                        <input type="text" id="name" required placeholder="Tu nombre">
+                    </div>
+                    <div class="form-group">
+                        <label>Fecha de Nacimiento:</label>
+                        <input type="date" id="birthdate" required>
+                    </div>
+                    <div class="form-group">
+                        <label>⏱️ Hora de Nacimiento:</label>
+                        <input type="time" id="birthtime" required>
+                    </div>
+                    <div class="form-group">
+                        <label>🌎 Lugar de Nacimiento:</label>
+                        <input type="text" id="birthplace" required placeholder="Ciudad, País">
+                    </div>
+                    <button type="submit">Calcular mi Carta Natal</button>
+                </form>
+
+                <div id="natal-result" class="result">
+                    <div class="zodiac-icon" id="zodiac-icon"></div>
+                    <h3 style="text-align: center; margin-bottom: 20px;">Tu Carta Natal</h3>
+                    <div id="natal-details"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="compatibility-section" class="section">
+            <div class="card">
+                <h2>💕 Encuentra tu Pareja Ideal</h2>
+                
+                <div class="form-group">
+                    <label>Tu Signo Zodiacal:</label>
+                    <select id="your-sign">
+                        <option value="">Selecciona tu signo</option>
+                        <option value="Aries">♈ Aries</option>
+                        <option value="Tauro">♉ Tauro</option>
+                        <option value="Géminis">♊ Géminis</option>
+                        <option value="Cáncer">♋ Cáncer</option>
+                        <option value="Leo">♌ Leo</option>
+                        <option value="Virgo">♍ Virgo</option>
+                        <option value="Libra">♎ Libra</option>
+                        <option value="Escorpio">♏ Escorpio</option>
+                        <option value="Sagitario">♐ Sagitario</option>
+                        <option value="Capricornio">♑ Capricornio</option>
+                        <option value="Acuario">♒ Acuario</option>
+                        <option value="Piscis">♓ Piscis</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Buscas:</label>
+                    <div class="gender-selector">
+                        <div class="gender-btn active" onclick="elegirGenero('mujer')">👩 Mujer</div>
+                        <div class="gender-btn" onclick="elegirGenero('hombre')">👨 Hombre</div>
+                        <div class="gender-btn" onclick="elegirGenero('ambos')">💑 Ambos</div>
+                    </div>
+                </div>
+
+                <button onclick="mostrarCompatibilidad()">Ver Compatibilidad</button>
+
+                <div id="compatibility-result" class="result"></div>
+            </div>
+        </div>
+
+        <div id="elements-section" class="section">
+            <div class="card">
+                <h2>🔥 Los 4 Elementos del Zodiaco</h2>
+                <p style="text-align: center; margin-bottom: 30px; font-size: 1.1em;">
+                    Descubre cómo los elementos influyen en tu personalidad y energía
+                </p>
+
+                <div class="compatibility-grid">
+                    <div class="element-card" style="background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);">
+                        <div class="element-icon">🔥</div>
+                        <h3>FUEGO</h3>
+                        <p class="element-signs">Aries • Leo • Sagitario</p>
+                        <p><strong>Características:</strong></p>
+                        <p>Pasión, energía, entusiasmo, liderazgo, acción</p>
+                        <p style="margin-top: 15px;"><strong>Personalidad:</strong></p>
+                        <p>Los signos de fuego son dinámicos, creativos y llenos de vida. Inspiran a otros con su energía contagiosa.</p>
+                    </div>
+
+                    <div class="element-card" style="background: linear-gradient(135deg, #8b4513 0%, #d2691e 100%);">
+                        <div class="element-icon">🌍</div>
+                        <h3>TIERRA</h3>
+                        <p class="element-signs">Tauro • Virgo • Capricornio</p>
+                        <p><strong>Características:</strong></p>
+                        <p>Estabilidad, práctica, confiabilidad, materialismo, determinación</p>
+                        <p style="margin-top: 15px;"><strong>Personalidad:</strong></p>
+                        <p>Los signos de tierra son trabajadores, leales y realistas. Construyen bases sólidas para el futuro.</p>
+                    </div>
+
+                    <div class="element-card" style="background: linear-gradient(135deg, #87ceeb 0%, #4682b4 100%);">
+                        <div class="element-icon">💨</div>
+                        <h3>AIRE</h3>
+                        <p class="element-signs">Géminis • Libra • Acuario</p>
+                        <p><strong>Características:</strong></p>
+                        <p>Intelecto, comunicación, curiosidad, sociabilidad, libertad</p>
+                        <p style="margin-top: 15px;"><strong>Personalidad:</strong></p>
+                        <p>Los signos de aire son pensadores, comunicadores naturales y valoran las ideas y conexiones sociales.</p>
+                    </div>
+
+                    <div class="element-card" style="background: linear-gradient(135deg, #1e90ff 0%, #4169e1 100%);">
+                        <div class="element-icon">💧</div>
+                        <h3>AGUA</h3>
+                        <p class="element-signs">Cáncer • Escorpio • Piscis</p>
+                        <p><strong>Características:</strong></p>
+                        <p>Emoción, intuición, sensibilidad, compasión, profundidad</p>
+                        <p style="margin-top: 15px;"><strong>Personalidad:</strong></p>
+                        <p>Los signos de agua son empáticos, intuitivos y conectados con sus emociones. Sienten profundamente.</p>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top: 30px; background: rgba(255,255,255,0.05);">
+                    <h3 style="text-align: center;">⚖️ Compatibilidad Entre Elementos</h3>
+                    <div style="margin-top: 20px; line-height: 2;">
+                        <p>🔥 <strong>Fuego</strong> + 🔥 <strong>Fuego:</strong> Energía intensa y apasionada</p>
+                        <p>🔥 <strong>Fuego</strong> + 💨 <strong>Aire:</strong> Conexión natural que se potencia mutuamente</p>
+                        <p>🔥 <strong>Fuego</strong> + 🌍 <strong>Tierra:</strong> Desafíos, pero con balance funciona</p>
+                        <p>🔥 <strong>Fuego</strong> + 💧 <strong>Agua:</strong> Opuestos que pueden complementarse</p>
+                        <hr style="margin: 15px 0; opacity: 0.3;">
+                        <p>🌍 <strong>Tierra</strong> + 🌍 <strong>Tierra:</strong> Estabilidad y comprensión mutua</p>
+                        <p>🌍 <strong>Tierra</strong> + 💧 <strong>Agua:</strong> Armonía natural y crecimiento</p>
+                        <p>🌍 <strong>Tierra</strong> + 💨 <strong>Aire:</strong> Diferentes perspectivas a reconciliar</p>
+                        <hr style="margin: 15px 0; opacity: 0.3;">
+                        <p>💨 <strong>Aire</strong> + 💨 <strong>Aire:</strong> Comunicación fluida y entendimiento</p>
+                        <p>💨 <strong>Aire</strong> + 💧 <strong>Agua:</strong> Retos emocionales vs lógica</p>
+                        <hr style="margin: 15px 0; opacity: 0.3;">
+                        <p>💧 <strong>Agua</strong> + 💧 <strong>Agua:</strong> Profunda conexión emocional</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+            <div id="modalities-section" class="section">
+            <div class="card">
+                <h2>🔄 Modalidades Astrológicas</h2>
+                <p style="text-align: center; margin-bottom: 30px; font-size: 1.1em;">
+                    Las modalidades definen cómo actúas y respondes al cambio
+                </p>
+
+                <div class="compatibility-grid">
+                    <div class="element-card" style="background: linear-gradient(135deg, #FF6347 0%, #FF4500 100%);">
+                        <div class="element-icon">⚡</div>
+                        <h3>CARDINAL</h3>
+                        <p class="element-signs">Aries • Cáncer • Libra • Capricornio</p>
+                        <p><strong>Características:</strong></p>
+                        <p>Iniciadores, líderes, empiezan proyectos, energía de inicio</p>
+                        <p style="margin-top: 15px;"><strong>Personalidad:</strong></p>
+                        <p>Cardinales inician acción, lideran cambios y emprenden proyectos. Su energía no termina.</p>
+                    </div>
+
+                    <div class="element-card" style="background: linear-gradient(135deg, #4169E1 0%, #1E90FF 100%);">
+                        <div class="element-icon">🔒</div>
+                        <h3>FIJO</h3>
+                        <p class="element-signs">Tauro • Leo • Escorpio • Acuario</p>
+                        <p><strong>Características:</strong></p>
+                        <p>Mantienen, son constantes, perseveran, energía de estabilidad</p>
+                        <p style="margin-top: 15px;"><strong>Personalidad:</strong></p>
+                        <p>Fijos mantienen proyectos, son determinados pero pueden ser tercos. Energía de resistencia.</p>
+                    </div>
+
+                    <div class="element-card" style="background: linear-gradient(135deg, #32CD32 0%, #228B22 100%);">
+                        <div class="element-icon">🌊</div>
+                        <h3>MUTABLE</h3>
+                        <p class="element-signs">Géminis • Virgo • Sagitario • Piscis</p>
+                        <p><strong>Características:</strong></p>
+                        <p>Adaptables, flexibles, multifacéticos, energía de cambio</p>
+                        <p style="margin-top: 15px;"><strong>Personalidad:</strong></p>
+                        <p>Mutables se adaptan, son versátiles pero pueden dispersarse. Energía de transformación.</p>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top: 30px; background: rgba(255,255,255,0.05);">
+                    <h3 style="text-align: center;">🔄 Ciclo de las Modalidades</h3>
+                    <div style="margin-top: 20px; line-height: 2;">
+                        <p style="text-align: center; font-size: 1.2em; margin-bottom: 20px;">
+                            <strong>⚡ CARDINAL</strong> → Inicia<br>
+                            <strong>🔒 FIJO</strong> → Mantiene<br>
+                            <strong>🌊 MUTABLE</strong> → Transforma
+                        </p>
+                        <hr style="margin: 20px 0; opacity: 0.3;">
+                        <p><strong>En proyectos:</strong></p>
+                        <p>• Cardinal: Quien tiene la idea y comienza</p>
+                        <p>• Fijo: Quien desarrolla y consolida</p>
+                        <p>• Mutable: Quien adapta y finaliza</p>
+                        <hr style="margin: 20px 0; opacity: 0.3;">
+                        <p><strong>En relaciones:</strong></p>
+                        <p>• Cardinal + Cardinal: Competencia por el liderazgo</p>
+                        <p>• Fijo + Fijo: Estabilidad pero inflexibilidad</p>
+                        <p>• Mutable + Mutable: Adaptación pero falta de dirección</p>
+                        <p>• Cardinal + Fijo: Equilibrio entre inicio y continuidad</p>
+                        <p>• Fijo + Mutable: Estabilidad con adaptabilidad</p>
+                        <p>• Cardinal + Mutable: Visión con flexibilidad</p>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top: 20px; background: rgba(255,255,255,0.05);">
+                    <h3 style="text-align: center;">⚖️ Combinación: Elemento + Modalidad</h3>
+                    <div style="margin-top: 20px; line-height: 1.8;">
+                        <p>🔥⚡ <strong>Fuego Cardinal (Aries):</strong> Pionero audaz, líder nato</p>
+                        <p>🔥🔒 <strong>Fuego Fijo (Leo):</strong> Líder constante, creatividad estable</p>
+                        <p>🔥🌊 <strong>Fuego Mutable (Sagitario):</strong> Aventurero adaptable, visionario</p>
+                        <hr style="margin: 15px 0; opacity: 0.3;">
+                        <p>🌍⚡ <strong>Tierra Cardinal (Capricornio):</strong> Ambicioso constructor</p>
+                        <p>🌍🔒 <strong>Tierra Fijo (Tauro):</strong> Estable y confiable</p>
+                        <p>🌍🌊 <strong>Tierra Mutable (Virgo):</strong> Práctico y analítico</p>
+                        <hr style="margin: 15px 0; opacity: 0.3;">
+                        <p>💨⚡ <strong>Aire Cardinal (Libra):</strong> Diplomático iniciador social</p>
+                        <p>💨🔒 <strong>Aire Fijo (Acuario):</strong> Visionario revolucionario</p>
+                        <p>💨🌊 <strong>Aire Mutable (Géminis):</strong> Comunicador versátil</p>
+                        <hr style="margin: 15px 0; opacity: 0.3;">
+                        <p>💧⚡ <strong>Agua Cardinal (Cáncer):</strong> Protector emocional</p>
+                        <p>💧🔒 <strong>Agua Fijo (Escorpio):</strong> Intenso transformador</p>
+                        <p>💧🌊 <strong>Agua Mutable (Piscis):</strong> Empático soñador</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="planets-section" class="section active">
+            <div class="card">
+                <h2>🪐 Descubre tus Planetas</h2>
+                <p style="text-align: center; margin-bottom: 20px; font-size: 1.1em;">
+                    Ingresa tu fecha de nacimiento para conocer tus planetas personales
+                </p>
+
+                <form id="planets-form">
+                    <div class="form-group">
+                        <label>Fecha de Nacimiento:</label>
+                        <input type="date" id="planet-birthdate" required>
+                    </div>
+                    <button type="submit">Calcular mis Planetas</button>
+                </form>
+
+                <div id="planets-result" class="result"></div>
+
+                <div style="margin-top: 40px;">
+                    <h2 style="text-align: center; margin-bottom: 30px;">Los Planetas y sus Significados</h2>
+                    <p style="text-align: center; margin-bottom: 30px; font-size: 1.1em;">
+                        Cada planeta gobierna diferentes aspectos de tu vida y personalidad
+                    </p>
+
+                    <div class="compatibility-grid">
+                        <div class="planet-card" style="background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);">
+                            <div class="planet-icon">☉</div>
+                            <h3>🌞 SOL</h3>
+                            <p class="planet-domain">Identidad • Ego • Vitalidad</p>
+                            <p><strong>Representa:</strong> Tu esencia, tu propósito de vida y cómo brillas en el mundo.</p>
+                            <p style="margin-top: 10px;">El Sol define tu signo zodiacal y es el centro de tu carta natal.</p>
+                        </div>
+
+                        <div class="planet-card" style="background: linear-gradient(135deg, #C0C0C0 0%, #E8E8E8 100%); color: #333;">
+                            <div class="planet-icon">☽</div>
+                            <h3>🌙 LUNA</h3>
+                            <p class="planet-domain">Emociones • Intuición • Hogar</p>
+                            <p><strong>Representa:</strong> Tu mundo interior, tus emociones y cómo te sientes seguro.</p>
+                            <p style="margin-top: 10px;">La Luna revela tus necesidades emocionales más profundas.</p>
+                        </div>
+
+                        <div class="planet-card" style="background: linear-gradient(135deg, #87CEEB 0%, #4682B4 100%);">
+                            <div class="planet-icon">☿</div>
+                            <h3>MERCURIO</h3>
+                            <p class="planet-domain">Comunicación • Mente • Ideas</p>
+                            <p><strong>Representa:</strong> Cómo piensas, te comunicas y procesas información.</p>
+                            <p style="margin-top: 10px;">Mercurio rige tu estilo de aprendizaje y expresión verbal.</p>
+                        </div>
+
+                        <div class="planet-card" style="background: linear-gradient(135deg, #FF69B4 0%, #FF1493 100%);">
+                            <div class="planet-icon">♀</div>
+                            <h3>VENUS</h3>
+                            <p class="planet-domain">Amor • Belleza • Valores</p>
+                            <p><strong>Representa:</strong> Cómo amas, qué valoras y tu sentido estético.</p>
+                            <p style="margin-top: 10px;">Venus define tu estilo en relaciones románticas y amistades.</p>
+                        </div>
+
+                        <div class="planet-card" style="background: linear-gradient(135deg, #DC143C 0%, #8B0000 100%);">
+                            <div class="planet-icon">♂</div>
+                            <h3>MARTE</h3>
+                            <p class="planet-domain">Acción • Energía • Deseo</p>
+                            <p><strong>Representa:</strong> Tu impulso, pasión y cómo enfrentas desafíos.</p>
+                            <p style="margin-top: 10px;">Marte muestra tu fuerza de voluntad y determinación.</p>
+                        </div>
+
+                        <div class="planet-card" style="background: linear-gradient(135deg, #DAA520 0%, #B8860B 100%);">
+                            <div class="planet-icon">♃</div>
+                            <h3>JÚPITER</h3>
+                            <p class="planet-domain">Expansión • Suerte • Sabiduría</p>
+                            <p><strong>Representa:</strong> Tu crecimiento, optimismo y dónde encuentras abundancia.</p>
+                            <p style="margin-top: 10px;">Júpiter trae oportunidades y bendiciones a tu vida.</p>
+                        </div>
+
+                        <div class="planet-card" style="background: linear-gradient(135deg, #696969 0%, #2F4F4F 100%);">
+                            <div class="planet-icon">♄</div>
+                            <h3>SATURNO</h3>
+                            <p class="planet-domain">Disciplina • Karma • Lecciones</p>
+                            <p><strong>Representa:</strong> Tus responsabilidades, límites y madurez.</p>
+                            <p style="margin-top: 10px;">Saturno te enseña a través de desafíos y perseverancia.</p>
+                        </div>
+
+                        <div class="planet-card" style="background: linear-gradient(135deg, #40E0D0 0%, #008B8B 100%);">
+                            <div class="planet-icon">♅</div>
+                            <h3>URANO</h3>
+                            <p class="planet-domain">Cambio • Innovación • Libertad</p>
+                            <p><strong>Representa:</strong> Tu originalidad, rebeldía y deseo de independencia.</p>
+                            <p style="margin-top: 10px;">Urano trae cambios súbitos y revoluciones personales.</p>
+                        </div>
+
+                        <div class="planet-card" style="background: linear-gradient(135deg, #4169E1 0%, #191970 100%);">
+                            <div class="planet-icon">♆</div>
+                            <h3>NEPTUNO</h3>
+                            <p class="planet-domain">Sueños • Espiritualidad • Ilusión</p>
+                            <p><strong>Representa:</strong> Tu imaginación, intuición psíquica y conexión espiritual.</p>
+                            <p style="margin-top: 10px;">Neptuno disuelve fronteras y conecta con lo divino.</p>
+                        </div>
+
+                        <div class="planet-card" style="background: linear-gradient(135deg, #8B008B 0%, #4B0082 100%);">
+                            <div class="planet-icon">♇</div>
+                            <h3>PLUTÓN</h3>
+                            <p class="planet-domain">Transformación • Poder • Renacimiento</p>
+                            <p><strong>Representa:</strong> Tu capacidad de transformación profunda y regeneración.</p>
+                            <p style="margin-top: 10px;">Plutón destruye para reconstruir más fuerte.</p>
+                        </div>
+                    </div>
+                </div>
+                </div>   
+
+                <div class="card" style="margin-top: 30px; background: rgba(255,255,255,0.05);">
+                    <h3 style="text-align: center;">🌟 Planetas Personales vs Planetas Sociales</h3>
+                    <div style="margin-top: 20px; line-height: 2;">
+                        <p><strong>🔸 Planetas Personales (Influencia Diaria):</strong></p>
+                        <p>☉ <strong>Sol:</strong> Tu identidad y propósito</p>
+                        <p>☽ <strong>Luna:</strong> Emociones y necesidades diarias</p>
+                        <p>☿ <strong>Mercurio:</strong> Comunicación cotidiana</p>
+                        <p>♀ <strong>Venus:</strong> Amor y relaciones cercanas</p>
+                        <p>♂ <strong>Marte:</strong> Energía y acción inmediata</p>
+                        
+                        <hr style="margin: 20px 0; opacity: 0.3;">
+                        
+                        <p><strong>🔹 Planetas Sociales (Crecimiento):</strong></p>
+                        <p>♃ <strong>Júpiter:</strong> Expansión y oportunidades (12 años/signo)</p>
+                        <p>♄ <strong>Saturno:</strong> Estructura y madurez (29 años/ciclo)</p>
+                        
+                        <hr style="margin: 20px 0; opacity: 0.3;">
+                        
+                        <p><strong>🔷 Planetas Generacionales (Transformación):</strong></p>
+                        <p>♅ <strong>Urano:</strong> Revolución generacional (84 años/ciclo)</p>
+                        <p>♆ <strong>Neptuno:</strong> Sueños colectivos (165 años/ciclo)</p>
+                        <p>♇ <strong>Plutón:</strong> Transformación profunda (248 años/ciclo)</p>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top: 20px; background: rgba(255,255,255,0.05);">
+                    <h3 style="text-align: center;">⚡ Retrógrados Planetarios</h3>
+                    <p style="text-align: center; margin: 15px 0;">Cuando un planeta está retrógrado, su energía se vuelve hacia adentro</p>
+                    <div style="margin-top: 20px; line-height: 1.8;">
+                        <p>☿ <strong>Mercurio Retrógrado:</strong> Comunicación y tecnología desafiante (3-4 veces/año)</p>
+                        <p>♀ <strong>Venus Retrógrado:</strong> Reevaluar relaciones y valores (cada 18 meses)</p>
+                        <p>♂ <strong>Marte Retrógrado:</strong> Energía bloqueada, frustración (cada 2 años)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Variable para guardar que genero eligio el usuario
+        let generoElegido = 'mujer';
+
+        // Funcion para crear las estrellitas del fondo
+        function crearEstrellas() {
+            const contenedorEstrellas = document.getElementById('stars');
+            // hacer 100 estrellas
+            for (let i = 0; i < 100; i++) {
+                const estrella = document.createElement('div');
+                estrella.className = 'star';
+                // posicion random
+                estrella.style.left = Math.random() * 100 + '%';
+                estrella.style.top = Math.random() * 100 + '%';
+                // tamaño random entre 1 y 4px
+                estrella.style.width = Math.random() * 3 + 1 + 'px';
+                estrella.style.height = estrella.style.width;
+                // delay random para que no parpadeen todas a la vez
+                estrella.style.animationDelay = Math.random() * 3 + 's';
+                contenedorEstrellas.appendChild(estrella);
+            }
+        }
+
+        crearEstrellas();
+
+        // Cambiar entre las diferentes secciones
+        function cambiarSeccion(nombreSeccion) {
+            // primero ocultar todas
+            document.querySelectorAll('.section').forEach(seccion => {
+                seccion.classList.remove('active');
+            });
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // mostrar la que corresponde
+            if (nombreSeccion === 'natal') {
+                document.getElementById('natal-section').classList.add('active');
+                document.querySelectorAll('.tab')[0].classList.add('active');
+            } else if (nombreSeccion === 'compatibility') {
+                document.getElementById('compatibility-section').classList.add('active');
+                document.querySelectorAll('.tab')[1].classList.add('active');
+            } else if (nombreSeccion === 'elements') {
+                document.getElementById('elements-section').classList.add('active');
+                document.querySelectorAll('.tab')[2].classList.add('active');
+            } else if (nombreSeccion === 'modalities') {
+                document.getElementById('modalities-section').classList.add('active');
+                document.querySelectorAll('.tab')[3].classList.add('active');
+            } else if (nombreSeccion === 'planets') {
+                document.getElementById('planets-section').classList.add('active');
+                document.querySelectorAll('.tab')[4].classList.add('active');
+                // scroll a la parte de calcular planetas
+                setTimeout(() => {
+                    const formularioPlanetas = document.querySelector('#planets-section .card:nth-child(2)');
+                    if (formularioPlanetas) {
+                        formularioPlanetas.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }, 100);
+            }
+        }
+
+        function elegirGenero(genero) {
+            generoElegido = genero;
+            // quitar active de todos los botones
+            document.querySelectorAll('.gender-btn').forEach(btn => btn.classList.remove('active'));
+            // agregar active al que clickeo
+            event.target.classList.add('active');
+        }
+
+        // calcular el signo segun la fecha
+        function calcularSigno(fecha) {
+            const dia = fecha.getDate();
+            const mes = fecha.getMonth() + 1; // js cuenta desde 0
+            
+            // rangos de fechas para cada signo
+            if ((mes === 3 && dia >= 21) || (mes === 4 && dia <= 19)) {
+                return { signo: 'Aries', icono: '♈', elemento: 'Fuego' };
+            }
+            if ((mes === 4 && dia >= 20) || (mes === 5 && dia <= 20)) {
+                return { signo: 'Tauro', icono: '♉', elemento: 'Tierra' };
+            }
+            if ((mes === 5 && dia >= 21) || (mes === 6 && dia <= 20)) {
+                return { signo: 'Géminis', icono: '♊', elemento: 'Aire' };
+            }
+            if ((mes === 6 && dia >= 21) || (mes === 7 && dia <= 22)) {
+                return { signo: 'Cáncer', icono: '♋', elemento: 'Agua' };
+            }
+            if ((mes === 7 && dia >= 23) || (mes === 8 && dia <= 22)) {
+                return { signo: 'Leo', icono: '♌', elemento: 'Fuego' };
+            }
+            if ((mes === 8 && dia >= 23) || (mes === 9 && dia <= 22)) {
+                return { signo: 'Virgo', icono: '♍', elemento: 'Tierra' };
+            }
+            if ((mes === 9 && dia >= 23) || (mes === 10 && dia <= 22)) {
+                return { signo: 'Libra', icono: '♎', elemento: 'Aire' };
+            }
+            if ((mes === 10 && dia >= 23) || (mes === 11 && dia <= 21)) {
+                return { signo: 'Escorpio', icono: '♏', elemento: 'Agua' };
+            }
+            if ((mes === 11 && dia >= 22) || (mes === 12 && dia <= 21)) {
+                return { signo: 'Sagitario', icono: '♐', elemento: 'Fuego' };
+            }
+            if ((mes === 12 && dia >= 22) || (mes === 1 && dia <= 19)) {
+                return { signo: 'Capricornio', icono: '♑', elemento: 'Tierra' };
+            }
+            if ((mes === 1 && dia >= 20) || (mes === 2 && dia <= 18)) {
+                return { signo: 'Acuario', icono: '♒', elemento: 'Aire' };
+            }
+            // si llego aca es piscis
+            return { signo: 'Piscis', icono: '♓', elemento: 'Agua' };
+        }
+
+        // calcular signo lunar (simplificado por la hora)
+        function obtenerSignoLunar(hora) {
+            const todosLosSignos = ['Aries', 'Tauro', 'Géminis', 'Cáncer', 'Leo', 'Virgo', 
+                                   'Libra', 'Escorpio', 'Sagitario', 'Capricornio', 'Acuario', 'Piscis'];
+            // cada 2 horas cambia el signo lunar aprox
+            return todosLosSignos[Math.floor(hora / 2) % 12];
+        }
+
+        // calcular ascendente
+        function obtenerAscendente(hora) {
+            const todosLosSignos = ['Aries', 'Tauro', 'Géminis', 'Cáncer', 'Leo', 'Virgo', 
+                                   'Libra', 'Escorpio', 'Sagitario', 'Capricornio', 'Acuario', 'Piscis'];
+            return todosLosSignos[hora % 12];
+        }
+
+        // descripciones de cada signo
+        const descripcionesSignos = {
+            'Aries': 'Eres valiente, apasionado y un líder natural. Tu energía es contagiosa.',
+            'Tauro': 'Eres confiable, paciente y disfrutas de los placeres de la vida.',
+            'Géminis': 'Eres versátil, comunicativo y siempre curioso por aprender.',
+            'Cáncer': 'Eres intuitivo, emocional y cuidas profundamente a tus seres queridos.',
+            'Leo': 'Eres carismático, generoso y natural en el centro de atención.',
+            'Virgo': 'Eres práctico, analítico y te esfuerzas por la perfección.',
+            'Libra': 'Eres diplomático, encantador y buscas armonía en todo.',
+            'Escorpio': 'Eres intenso, misterioso y posees una gran fuerza interior.',
+            'Sagitario': 'Eres optimista, aventurero y amas la libertad.',
+            'Capricornio': 'Eres ambicioso, disciplinado y alcanzas tus metas.',
+            'Acuario': 'Eres innovador, independiente y piensas fuera de lo convencional.',
+            'Piscis': 'Eres compasivo, artístico y profundamente intuitivo.'
+        };
+
+        // cuando se envia el formulario natal
+        document.getElementById('natal-form').addEventListener('submit', function(evento) {
+            evento.preventDefault(); // evitar que recargue la pagina
+            
+            // obtener los datos del form
+            const nombreUsuario = document.getElementById('name').value;
+            const fechaNacimiento = new Date(document.getElementById('birthdate').value);
+            const horaNacimiento = document.getElementById('birthtime').value;
+            const lugarNacimiento = document.getElementById('birthplace').value;
+            
+            // obtener solo la hora
+            const hora = parseInt(horaNacimiento.split(':')[0]);
+            
+            // calcular signos
+            const signoZodiacal = calcularSigno(fechaNacimiento);
+            const signoLuna = obtenerSignoLunar(hora);
+            const ascendente = obtenerAscendente(hora);
+            
+            // poner el icono del signo
+            document.getElementById('zodiac-icon').textContent = signoZodiacal.icono;
+            
+            // crear el html con los resultados
+            document.getElementById('natal-details').innerHTML = `
+                <h3>Hola ${nombreUsuario} 👋</h3>
+                <p><strong>📍 Lugar:</strong> ${lugarNacimiento}</p>
+                <p><strong>📅 Fecha:</strong> ${fechaNacimiento.toLocaleDateString('es-ES')}</p>
+                <p><strong>🕐 Hora:</strong> ${horaNacimiento}</p>
+                <hr style="margin: 20px 0; opacity: 0.3;">
+                
+                <h4>☀️ Signo Solar: ${signoZodiacal.signo} ${signoZodiacal.icono}</h4>
+                <p><strong>Elemento:</strong> ${signoZodiacal.elemento}</p>
+                <p>${descripcionesSignos[signoZodiacal.signo]}</p>
+                
+                <h4 style="margin-top: 20px;">🌙 Signo Lunar: ${signoLuna}</h4>
+                <p>Tu mundo emocional y tu intuición están guiados por ${signoLuna}.</p>
+                
+                <h4 style="margin-top: 20px;">⬆️ Ascendente: ${ascendente}</h4>
+                <p>La forma en que te presentas al mundo refleja la energía de ${ascendente}.</p>
+            `;
+            
+            // mostrar el resultado con animacion
+            document.getElementById('natal-result').classList.add('show');
+        });
+
+        // tabla de compatibilidad entre signos
+        const tablaCompatibilidad = {
+            'Aries': { 'Leo': 95, 'Sagitario': 92, 'Géminis': 85, 'Acuario': 88, 'Libra': 75 },
+            'Tauro': { 'Virgo': 95, 'Capricornio': 93, 'Cáncer': 90, 'Piscis': 87, 'Escorpio': 80 },
+            'Géminis': { 'Libra': 94, 'Acuario': 91, 'Aries': 85, 'Leo': 82, 'Sagitario': 78 },
+            'Cáncer': { 'Escorpio': 96, 'Piscis': 94, 'Tauro': 90, 'Virgo': 85, 'Capricornio': 75 },
+            'Leo': { 'Aries': 95, 'Sagitario': 93, 'Géminis': 82, 'Libra': 88, 'Acuario': 70 },
+            'Virgo': { 'Tauro': 95, 'Capricornio': 92, 'Cáncer': 85, 'Escorpio': 87, 'Piscis': 75 },
+            'Libra': { 'Géminis': 94, 'Acuario': 92, 'Leo': 88, 'Sagitario': 85, 'Aries': 75 },
+            'Escorpio': { 'Cáncer': 96, 'Piscis': 95, 'Virgo': 87, 'Capricornio': 84, 'Tauro': 80 },
+            'Sagitario': { 'Aries': 92, 'Leo': 93, 'Libra': 85, 'Acuario': 88, 'Géminis': 78 },
+            'Capricornio': { 'Tauro': 93, 'Virgo': 92, 'Escorpio': 84, 'Piscis': 85, 'Cáncer': 75 },
+            'Acuario': { 'Géminis': 91, 'Libra': 92, 'Aries': 88, 'Sagitario': 88, 'Leo': 70 },
+            'Piscis': { 'Cáncer': 94, 'Escorpio': 95, 'Tauro': 87, 'Capricornio': 85, 'Virgo': 75 }
+        };
+
+        function mostrarCompatibilidad() {
+            const tuSigno = document.getElementById('your-sign').value;
+            
+            if (!tuSigno) {
+                alert('Por favor selecciona tu signo zodiacal');
+                return;
+            }
+
+            const listaSignos = ['Aries', 'Tauro', 'Géminis', 'Cáncer', 'Leo', 'Virgo', 
+                                'Libra', 'Escorpio', 'Sagitario', 'Capricornio', 'Acuario', 'Piscis'];
+            
+            const compatibilidades = tablaCompatibilidad[tuSigno] || {};
+            
+            let textoHTML = `<h3>Tus mejores matches ${generoElegido === 'hombre' ? '👨' : generoElegido === 'mujer' ? '👩' : '💑'}</h3>`;
+            textoHTML += '<div class="compatibility-grid">';
+            
+            // ordenar signos por porcentaje de mayor a menor
+            const signosOrdenados = Object.entries(compatibilidades).sort((a, b) => b[1] - a[1]);
+            
+            // crear una tarjeta por cada signo compatible
+            for (const [nombreSigno, porcentaje] of signosOrdenados) {
+                textoHTML += `
+                    <div class="compatibility-card">
+                        <h4>${nombreSigno}</h4>
+                        <div class="percentage">${porcentaje}%</div>
+                        <p>Compatibilidad excelente</p>
+                        <p style="font-size: 0.9em; opacity: 0.8;">¡Una conexión especial te espera!</p>
+                    </div>
+                `;
+            }
+            
+            textoHTML += '</div>';
+            
+            document.getElementById('compatibility-result').innerHTML = textoHTML;
+            document.getElementById('compatibility-result').classList.add('show');
+        }
+
+        // funcion para calcular en que signo esta cada planeta
+        function calcularPlaneta(fecha, nombrePlaneta) {
+            const anio = fecha.getFullYear();
+            const mes = fecha.getMonth();
+            const dia = fecha.getDate();
+            
+            const listaSignos = ['Aries', 'Tauro', 'Géminis', 'Cáncer', 'Leo', 'Virgo', 
+                                'Libra', 'Escorpio', 'Sagitario', 'Capricornio', 'Acuario', 'Piscis'];
+            
+            // calculos aproximados basados en ciclos planetarios
+            if (nombrePlaneta === 'mercurio') {
+                // mercurio esta siempre cerca del sol
+                const desplazamiento = (dia % 3) - 1;
+                return listaSignos[(mes + desplazamiento + 12) % 12];
+            } else if (nombrePlaneta === 'venus') {
+                // venus se mueve mas lento que mercurio
+                const indice = Math.floor((dia + mes * 30) / 25) % 12;
+                return listaSignos[indice];
+            } else if (nombrePlaneta === 'marte') {
+                // marte tarda como 2 años en dar la vuelta al zodiaco
+                const indice = Math.floor((anio * 12 + mes) / 2) % 12;
+                return listaSignos[indice];
+            } else if (nombrePlaneta === 'jupiter') {
+                // jupiter tarda 1 año aprox en cada signo
+                return listaSignos[anio % 12];
+            } else if (nombrePlaneta === 'saturno') {
+                // saturno tarda 2.5 años por signo mas o menos
+                const indice = Math.floor((anio - 1920) / 2.5) % 12;
+                return listaSignos[Math.floor(indice)];
+            } else {
+                // por defecto retornar segun el mes
+                return listaSignos[mes];
+            }
+        }
+
+        // cuando envian el form de planetas
+        document.getElementById('planets-form').addEventListener('submit', function(evt) {
+            evt.preventDefault();
+            
+            const fechaNac = new Date(document.getElementById('planet-birthdate').value);
+            const signoSol = calcularSigno(fechaNac);
+            
+            // calcular posicion de otros planetas
+            const mercurio = calcularPlaneta(fechaNac, 'mercurio');
+            const venus = calcularPlaneta(fechaNac, 'venus');
+            const marte = calcularPlaneta(fechaNac, 'marte');
+            const jupiter = calcularPlaneta(fechaNac, 'jupiter');
+            const saturno = calcularPlaneta(fechaNac, 'saturno');
+            
+            let htmlResultado = `
+                <h3 style="text-align: center; margin-bottom: 30px;">🌟 Tus Planetas Personales</h3>
+                
+                <div class="compatibility-grid">
+                    <div class="planet-card" style="background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);">
+                        <div class="planet-icon">☉</div>
+                        <h3>SOL</h3>
+                        <p class="planet-domain">${signoSol.signo} ${signoSol.icono}</p>
+                        <p><strong>Tu Identidad</strong></p>
+                        <p>${descripcionesSignos[signoSol.signo]}</p>
+                    </div>
+                    
+                    <div class="planet-card" style="background: linear-gradient(135deg, #87CEEB 0%, #4682B4 100%);">
+                        <div class="planet-icon">☿</div>
+                        <h3>MERCURIO</h3>
+                        <p class="planet-domain">${mercurio}</p>
+                        <p><strong>Tu Comunicación</strong></p>
+                        <p>Procesas información de manera ${mercurio === signoSol.signo ? 'directa y coherente con tu esencia' : 'única, complementando tu personalidad'}.</p>
+                    </div>
+                    
+                    <div class="planet-card" style="background: linear-gradient(135deg, #FF69B4 0%, #FF1493 100%);">
+                        <div class="planet-icon">♀</div>
+                        <h3>VENUS</h3>
+                        <p class="planet-domain">${venus}</p>
+                        <p><strong>Tu Forma de Amar</strong></p>
+                        <p>Expresas amor con la energía ${venus === signoSol.signo ? 'auténtica de tu signo' : 'especial de ' + venus}.</p>
+                    </div>
+                    
+                    <div class="planet-card" style="background: linear-gradient(135deg, #DC143C 0%, #8B0000 100%);">
+                        <div class="planet-icon">♂</div>
+                        <h3>MARTE</h3>
+                        <p class="planet-domain">${marte}</p>
+                        <p><strong>Tu Energía de Acción</strong></p>
+                        <p>Actúas con la fuerza y determinación de ${marte}.</p>
+                    </div>
+                    
+                    <div class="planet-card" style="background: linear-gradient(135deg, #DAA520 0%, #B8860B 100%);">
+                        <div class="planet-icon">♃</div>
+                        <h3>JÚPITER</h3>
+                        <p class="planet-domain">${jupiter}</p>
+                        <p><strong>Tu Suerte y Expansión</strong></p>
+                        <p>Encuentras oportunidades y crecimiento a través de ${jupiter}.</p>
+                    </div>
+                    
+                    <div class="planet-card" style="background: linear-gradient(135deg, #696969 0%, #2F4F4F 100%);">
+                        <div class="planet-icon">♄</div>
+                        <h3>SATURNO</h3>
+                        <p class="planet-domain">${saturno}</p>
+                        <p><strong>Tus Lecciones de Vida</strong></p>
+                        <p>Aprendes disciplina y madurez con la estructura de ${saturno}.</p>
+                    </div>
+                </div>
+                
+                <div class="card" style="margin-top: 30px; background: rgba(255,255,255,0.15);">
+                    <h3 style="text-align: center;">✨ Interpretación de tu Carta Planetaria</h3>
+                    <p style="margin-top: 15px; line-height: 1.8;">
+                        <strong>Tu configuración planetaria:</strong><br><br>
+                        Con tu Sol en <strong>${signoSol.signo}</strong>, tu identidad brilla con ${signoSol.elemento === 'Fuego' ? 'pasión y energía' : signoSol.elemento === 'Tierra' ? 'estabilidad y determinación' : signoSol.elemento === 'Aire' ? 'curiosidad e intelecto' : 'sensibilidad y emoción'}.
+                        <br><br>
+                        Mercurio en <strong>${mercurio}</strong> te da una mente ${mercurio === signoSol.signo ? 'perfectamente alineada con tu esencia' : 'que complementa tu personalidad de forma interesante'}.
+                        <br><br>
+                        Venus en <strong>${venus}</strong> muestra que en el amor eres ${venus === signoSol.signo ? 'auténtico y fiel a ti mismo' : 'sorprendentemente diferente de lo que aparentas'}.
+                        <br><br>
+                        Con Marte en <strong>${marte}</strong>, tus acciones están impulsadas por ${marte === 'Aries' || marte === 'Leo' || marte === 'Sagitario' ? 'fuego interior y valentía' : marte === 'Tauro' || marte === 'Virgo' || marte === 'Capricornio' ? 'determinación práctica' : marte === 'Géminis' || marte === 'Libra' || marte === 'Acuario' ? 'pensamiento estratégico' : 'intuición profunda'}.
+                    </p>
+                </div>
+            `;
+            
+            document.getElementById('planets-result').innerHTML = htmlResultado;
+            document.getElementById('planets-result').classList.add('show');
+        });
+    </script>
+</body>
+</html>
+    
